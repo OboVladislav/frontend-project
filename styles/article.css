@@ -1,0 +1,449 @@
+/* =========================================================
+   Article page — specific styles (adapted from Figma)
+   ========================================================= */
+
+.article {
+  padding-bottom: 24px;
+}
+
+.article__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 48px;
+  padding-top: 28px;
+}
+
+.article__main {
+  max-width: 760px;
+}
+
+/* ----- Header ----- */
+.article__title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.article__byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.article__byline-author {
+  color: var(--color-accent-dark);
+}
+
+/* ----- Cover ----- */
+.article__cover {
+  margin-top: 24px;
+}
+
+.article__cover-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+/* ----- Table of contents ----- */
+.toc {
+  margin-top: 28px;
+  padding: 22px 24px;
+  background-color: var(--color-bg-blue);
+  border-radius: var(--radius-md);
+}
+
+.toc__title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.toc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toc__link {
+  position: relative;
+  display: block;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--color-blue);
+  transition: color 0.2s ease;
+}
+
+.toc__link::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.toc__link:hover {
+  color: var(--color-accent-dark);
+}
+
+/* ----- Body sections ----- */
+.article__section {
+  margin-top: 36px;
+}
+
+.article__subtitle {
+  font-size: clamp(20px, 2.6vw, 26px);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.article__text + .article__text {
+  margin-top: 16px;
+}
+
+.article__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.article__list li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--color-text);
+}
+
+.article__list li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+.article__figure {
+  margin-top: 24px;
+}
+
+.article__figure--float {
+  float: left;
+  width: 280px;
+  margin: 6px 24px 16px 0;
+}
+
+.article__inline-image {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.article__caption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* two-column image row */
+.article__cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.article__cols .article__figure {
+  margin-top: 0;
+}
+
+/* ----- Quote ----- */
+.quote {
+  margin-top: 28px;
+  padding: 26px 30px;
+  background-color: var(--color-bg-blue);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.quote__icon {
+  color: var(--color-accent);
+  opacity: 0.5;
+  margin: 0 auto 10px;
+}
+
+.quote__text {
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.quote__author {
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* ----- Exercise callouts ----- */
+.exercise {
+  margin-top: 24px;
+  padding: 22px 26px;
+  border-radius: var(--radius-md);
+  background-color: var(--tint-yellow);
+}
+
+.exercise--peach {
+  background-color: var(--tint-peach);
+}
+
+.exercise--teal {
+  background-color: var(--tint-teal);
+}
+
+.exercise__label {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.exercise__text {
+  color: var(--color-text);
+}
+
+/* ----- Article tags ----- */
+.article__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* clearfix for floated figures */
+.article__section::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* =========================================================
+   Aside
+   ========================================================= */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-self: start;
+  position: sticky;
+  top: 96px;
+}
+
+.aside__card {
+  padding: 24px;
+  background-color: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.aside__illustration {
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.aside__card--booking {
+  border-color: var(--color-accent);
+  text-align: center;
+}
+
+.aside__title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.aside__text {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 18px;
+}
+
+/* psychologist card */
+.aside__psy-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.aside__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.aside__psy-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.aside__psy-role {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.aside__subhead {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+.aside__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.aside__list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14px;
+}
+
+.aside__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  transform: rotate(-45deg);
+}
+
+/* gift card */
+.aside__card--gift {
+  background-color: var(--color-blue);
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.aside__card--gift .aside__title {
+  color: #fff;
+  margin: 0;
+}
+
+/* video sessions card */
+.aside__price {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 12px 0 16px;
+}
+
+/* =========================================================
+   CTA "Откликается проблема?"
+   ========================================================= */
+.cta {
+  margin-block: 24px 64px;
+}
+
+.cta__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 48px;
+  background-color: var(--color-bg-blue);
+  border-radius: var(--radius-lg);
+}
+
+.cta__title {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+}
+
+.cta__text {
+  margin: 12px 0 24px;
+  color: var(--color-text-muted);
+  max-width: 460px;
+}
+
+.cta__image {
+  width: 260px;
+}
+
+/* =========================================================
+   Tablet ≤1024px — aside drops below content as a card row
+   (different behaviour from mobile)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .article__layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .aside {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .aside__card--booking {
+    grid-column: span 2;
+  }
+}
+
+/* =========================================================
+   Mobile ≤640px — aside stacks into a single column
+   ========================================================= */
+@media (max-width: 640px) {
+  .article__cover-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .article__figure--float {
+    float: none;
+    width: 100%;
+    margin: 0 0 16px;
+  }
+
+  .article__cols {
+    grid-template-columns: 1fr;
+  }
+
+  .aside {
+    grid-template-columns: 1fr;
+  }
+
+  .aside__card--booking {
+    grid-column: span 1;
+  }
+
+  .cta__inner {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  .cta__image {
+    display: none;
+  }
+}
